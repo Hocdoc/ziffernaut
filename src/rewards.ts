@@ -1,6 +1,6 @@
 import type { Key } from './i18n';
 import { OPS } from './math/tasks';
-import { save, solvedTotal, state, type GameId } from './store';
+import { save, solvedOf, solvedTotal, state, type GameId } from './store';
 
 export interface Item { id: string; type: 'skin' | 'buddy'; price: number; label: Key }
 
@@ -56,7 +56,7 @@ export const STICKERS: readonly Sticker[] = [
   { id: 'sprint15', mark: '15', color: 'pink', label: 'st_sprint15', desc: 'st_sprint15_d', earned: (r) => r.game === 'sprint' && r.solved >= 15 },
   { id: 'perfect', mark: '✓', color: 'red', label: 'st_perfect', desc: 'st_perfect_d', earned: (r) => r.game === 'training' && r.solved >= 10 && r.misses === 0 },
   { id: 'memory', mark: '=', color: 'blue', label: 'st_memory', desc: 'st_memory_d', earned: (r) => r.game === 'pairs' && r.misses <= 6 },
-  { id: 'allops', mark: '+', color: 'green', label: 'st_allops', desc: 'st_allops_d', earned: () => OPS.every((op) => state.stats[op].ok >= 25) },
+  { id: 'allops', mark: '+', color: 'green', label: 'st_allops', desc: 'st_allops_d', earned: () => OPS.every((op) => solvedOf(op) >= 25) },
   { id: 'solved100', mark: '100', color: 'yellow', label: 'st_100', desc: 'st_100_d', earned: () => solvedTotal() >= 100 },
   { id: 'solved1000', mark: '1000', color: 'pink', label: 'st_1000', desc: 'st_1000_d', earned: () => solvedTotal() >= 1000 },
 ];

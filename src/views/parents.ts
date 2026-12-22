@@ -2,12 +2,13 @@ import { lang, t } from '../i18n';
 import { solved } from '../math/format';
 import { OPS } from '../math/tasks';
 import { rerender, type View } from '../nav';
-import { resetProgress, solvedTotal, state } from '../store';
+import { resetProgress, state } from '../store';
 import { h } from '../ui/dom';
+import { transferSection } from './transfer';
 
 export const parentsView: View = (root) => {
   const trouble = Object.values(state.trouble).reverse().slice(0, 24);
-  const answered = solvedTotal() + OPS.reduce((n, op) => n + state.stats[op].fail, 0);
+  const answered = OPS.reduce((n, op) => n + state.stats[op].ok + state.stats[op].fail, 0);
 
   const dialog = h('dialog', { class: 'dialog', 'aria-labelledby': 'reset-title' },
     h('h2', { id: 'reset-title' }, t('resetTitle')), h('p', null, t('resetText')),
@@ -26,11 +27,13 @@ export const parentsView: View = (root) => {
         return h('tr', null, h('th', { scope: 'row' }, t(op)), h('td', null, ok), h('td', null, fail),
           h('td', null, ok + fail ? `${Math.round((ok / (ok + fail)) * 100)} %` : '–'));
       }))) : h('p', null, t('noData')),
+    h('p', { class: 'aside' }, t('rateNote')),
     h('h2', null, t('trouble')),
     trouble.length ? [h('p', null, t('troubleIntro')), h('ul', { class: 'trouble' }, trouble.map((e) => h('li', null, solved(e.task, lang()))))]
       : h('p', null, t('noTrouble')),
     h('h2', null, t('curriculum')), h('p', null, t('curriculumIntro')),
     h('ul', { class: 'plain' }, h('li', null, t('cur2')), h('li', null, t('cur3')), h('li', null, t('cur4'))),
+    transferSection(),
     h('button', { type: 'button', class: 'btn', onclick: () => dialog.showModal() }, t('reset')),
     dialog));
 };

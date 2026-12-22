@@ -20,6 +20,9 @@ Die Zahlenräume folgen dem österreichischen Lehrplan der Volksschule (2023): b
 Alle Daten liegen nur im `localStorage` des Browsers. Es gibt keinen Server, keine Werbung und kein Tracking.
 Nach dem ersten Besuch funktioniert das Spiel auch offline.
 
+Unter „Für Eltern“ lässt sich der Spielstand als Datei speichern und wieder laden. Eine andere Adresse kann ihn auch per
+Link übergeben: `#/import/` und dahinter der mit `encodeURIComponent` kodierte Inhalt von `ziffernaut:v1`.
+
 ## Entwickeln
 
 ```sh

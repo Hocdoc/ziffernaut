@@ -4,7 +4,7 @@ import { num, question } from '../math/format';
 import { answers, shuffle, type Task } from '../math/tasks';
 import type { View } from '../nav';
 import { goHome } from '../nav';
-import { recordAnswer } from '../store';
+import { recordPair } from '../store';
 import { createSupply } from '../supply';
 import { OP_COLOR, star } from '../ui/art';
 import { h, svg } from '../ui/dom';
@@ -83,7 +83,7 @@ export const pairsGame: View = (root) => {
         found++;
         combo++;
         bestCombo = Math.max(bestCombo, combo);
-        recordAnswer(a.task, true);
+        recordPair(a.task);
         live.textContent = t('pairFound');
         sfx.right(combo);
         if (found === tasks.length) timer = window.setTimeout(finish, 1100);

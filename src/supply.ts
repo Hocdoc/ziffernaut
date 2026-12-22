@@ -1,4 +1,4 @@
-import { createTask, pick, taskKey, type Rng, type Task } from './math/tasks';
+import { createTask, inTables, pick, taskKey, type Rng, type Task } from './math/tasks';
 import { state } from './store';
 
 /** Hands out tasks for the current settings, mixing in ones that went wrong before. */
@@ -14,7 +14,7 @@ export function createSupply(deep: boolean, rng: Rng = Math.random): (accept?: (
     if (rng() < 0.3) {
       const box = Object.values(state.trouble)
         .map((e) => e.task)
-        .filter((t) => t.grade === grade && ops.includes(t.op)
+        .filter((t) => t.grade === grade && ops.includes(t.op) && inTables(t, tables)
           && (deep || (t.kind === 'result' && !t.written)) && fits(t));
       if (box.length) return remember(pick(rng, box));
     }

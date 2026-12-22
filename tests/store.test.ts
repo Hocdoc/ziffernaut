@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { detectLang } from '../src/i18n';
-import { addScore, bestScore, defaults, recordAnswer, sanitize, state, topScores } from '../src/store';
+import { addScore, bestScore, defaults, recordAnswer, recordPair, sanitize, solvedTotal, state, topScores } from '../src/store';
 import { ITEMS, buy, equip, reward } from '../src/rewards';
 import { createSupply } from '../src/supply';
+import { parseBackup, parseImportRoute } from '../src/transfer';
 import type { Task } from '../src/math/tasks';
 
 const seven8: Task = { grade: 2, op: 'mul', a: 7, b: 8, kind: 'result', written: false };
@@ -46,6 +47,23 @@ describe('practice box', () => {
     const next = createSupply(false, () => 0.1);
     expect(next()).toEqual(seven8);
   });
+  it('respects the chosen times tables', () => {
+    recordAnswer(seven8, false);
+    Object.assign(state, { ops: ['mul'], tables: [2] });
+    const next = createSupply(false);
+    for (let i = 0; i < 300; i++) {
+      const { a, b } = next()!;
+      expect([a, b]).toContain(2);
+    }
+  });
+  it('ignores lucky pairs', () => {
+    recordAnswer(seven8, false);
+    recordPair(seven8);
+    recordPair(seven8);
+    expect(Object.keys(state.trouble)).toHaveLength(1);
+    expect(state.stats.mul).toEqual({ ok: 0, fail: 1 });
+    expect(solvedTotal()).toBe(2);
+  });
 });
 
 describe('scores and rewards', () => {
@@ -70,5 +88,26 @@ describe('scores and rewards', () => {
     expect(reward(round).map((s) => s.id)).toEqual(['first', 'combo10', 'perfect']);
     expect(reward(round)).toEqual([]);
     expect(state.stars).toBe(20);
+  });
+});
+
+describe('backup', () => {
+  it('comes back unchanged, from a file and from a link', () => {
+    recordAnswer(seven8, false);
+    recordPair(seven8);
+    addScore('meteor', 2, 120, 'Zoë 100%');
+    Object.assign(state, { stars: 7, owned: ['red', 'blue', 'cat'], skin: 'blue', buddy: 'cat', stickers: ['first'] });
+    const text = JSON.stringify(state);
+    expect(parseBackup(text)).toEqual(state);
+    expect(parseImportRoute(`import/${encodeURIComponent(text)}`)).toEqual(state);
+  });
+  it('refuses anything else', () => {
+    for (const bad of ['', 'x', 'null', '[]', '{}', '{"stars":3}']) expect(parseBackup(bad)).toBeNull();
+    expect(parseImportRoute('import/%E0%A4%A')).toBeNull();
+  });
+  it('drops unknown ids', () => {
+    const evil = { ...defaults(), owned: ['constructor', 'cat'], skin: 'constructor', buddy: 'constructor', stickers: ['x'], scores: { x: [] } };
+    expect(parseBackup(JSON.stringify(evil))).toEqual({ ...defaults(), owned: ['red', 'cat'] });
+    expect(parseBackup(JSON.stringify({ ...evil, skin: 'cat' }))?.skin).toBe('red');
   });
 });

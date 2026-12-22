@@ -25,6 +25,8 @@ export interface State {
   stickers: string[];
   scores: Record<string, ScoreEntry[]>;
   stats: Record<Op, OpStats>;
+  /** Pairs found in the memory game, kept apart from the statistics. */
+  paired: Record<Op, number>;
   trouble: Record<string, TroubleEntry>;
 }
 
@@ -49,6 +51,7 @@ export const defaults = (): State => ({
   stickers: [],
   scores: {},
   stats: { add: { ok: 0, fail: 0 }, sub: { ok: 0, fail: 0 }, mul: { ok: 0, fail: 0 }, div: { ok: 0, fail: 0 } },
+  paired: { add: 0, sub: 0, mul: 0, div: 0 },
   trouble: {},
 });
 
@@ -94,6 +97,7 @@ export function sanitize(raw: unknown): State {
       if (isObject(v)) s.stats[op] = { ok: count(v.ok), fail: count(v.fail) };
     }
   }
+  if (isObject(raw.paired)) for (const op of OPS) s.paired[op] = count(raw.paired[op]);
   if (isObject(raw.trouble)) {
     for (const v of Object.values(raw.trouble)) {
       if (isObject(v) && isTask(v.task)) {
@@ -144,7 +148,16 @@ export function recordAnswer(task: Task, ok: boolean): void {
   save();
 }
 
-export const solvedTotal = (): number => OPS.reduce((sum, op) => sum + state.stats[op].ok, 0);
+/** A pair can be found by luck, so it counts as solved but says nothing about right or wrong. */
+export function recordPair(task: Task): void {
+  state.paired[task.op]++;
+  save();
+}
+
+export const solvedOf = (op: Op, s: State = state): number => s.stats[op].ok + s.paired[op];
+export const solvedTotal = (s: State = state): number => OPS.reduce((sum, op) => sum + solvedOf(op, s), 0);
+export const hasProgress = (): boolean =>
+  solvedTotal() > 0 || state.stars > 0 || state.owned.length > 1 || OPS.some((op) => state.stats[op].fail > 0);
 
 const scoreKey = (game: GameId, grade: Grade): string => `${game}-${grade}`;
 export const topScores = (game: GameId, grade: Grade): ScoreEntry[] => state.scores[scoreKey(game, grade)] ?? [];

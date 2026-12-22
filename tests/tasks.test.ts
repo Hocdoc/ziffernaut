@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GRADES, OPS, TABLES, answers, answersCollide, createTask, effort, result, type Rng, type Task } from '../src/math/tasks';
+import { GRADES, OPS, TABLES, answers, answersCollide, createTask, effort, inTables, result, type Rng, type Task } from '../src/math/tasks';
 import { num, question, solved } from '../src/math/format';
 import { hint } from '../src/math/hints';
 
@@ -48,6 +48,15 @@ describe('createTask', () => {
       const t = createTask({ grade: 2, ops: ['mul', 'div'], tables: [7] }, rng);
       expect(t.b === 7 || (t.op === 'mul' && t.a === 7)).toBe(true);
     }
+  });
+  it('recognises its own tasks as part of the chosen tables', () => {
+    const rng = seeded(2);
+    for (const grade of GRADES) for (const row of TABLES) for (let i = 0; i < 300; i++) {
+      const t = createTask({ grade, ops: OPS, tables: [row], deep: true }, rng);
+      expect(inTables(t, [row]), JSON.stringify(t)).toBe(true);
+    }
+    expect(inTables(task('mul', 7, 8), [2])).toBe(false);
+    expect(inTables(task('div', 56, 8), [7])).toBe(false);
   });
 });
 

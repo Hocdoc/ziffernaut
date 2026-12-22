@@ -195,6 +195,15 @@ export function createTask(options: TaskOptions, rng: Rng = Math.random): Task {
   return quickTask(rng, grade, op, tables);
 }
 
+/** Whether a task belongs to one of the chosen times tables. Tables do not limit sums and written methods. */
+export function inTables(t: Task, tables: readonly number[]): boolean {
+  if (t.op === 'add' || t.op === 'sub' || t.written) return true;
+  const fits = (n: number) => tables.includes(n);
+  if (t.op === 'div') return fits(t.b) || (t.b > 10 && fits(t.b / 10));
+  // 30 · 70 practises the tables of 3 and 7.
+  return fits(t.a) || fits(t.b) || (t.a > 10 && t.b > 10 && (fits(t.a / 10) || fits(t.b / 10)));
+}
+
 /** True when typing one answer could be mistaken for the start of the other. */
 export function answersCollide(x: number, y: number): boolean {
   const [a, b] = [String(x), String(y)];

@@ -35,6 +35,8 @@ export const meteorGame: View = (root) => {
   let solved = 0;
   let combo = 0;
   let bestCombo = 0;
+  /** A wrong shot is charged to the next meteor hit, most likely the one it was meant for. */
+  let slipped = false;
   let spawnIn = 0.6;
   let paused = false;
   let over = false;
@@ -126,6 +128,7 @@ export const meteorGame: View = (root) => {
     const longest = Math.max(1, ...meteors.map((m) => String(m.answer).length));
     if (final || typed.length >= longest) {
       combo = 0;
+      if (meteors.length) slipped = true;
       sfx.wrong();
       drawTyped();
       replay(typedEl, 'shake');
@@ -136,7 +139,9 @@ export const meteorGame: View = (root) => {
 
   function shoot(m: Meteor) {
     meteors.splice(meteors.indexOf(m), 1);
-    recordAnswer(m.task, true);
+    recordAnswer(m.task, !slipped); // as in training, the first try counts
+    if (slipped) missed.push(m.task);
+    slipped = false;
     solved++;
     combo++;
     bestCombo = Math.max(bestCombo, combo);
@@ -191,6 +196,7 @@ export const meteorGame: View = (root) => {
   function land(m: Meteor) {
     meteors.splice(meteors.indexOf(m), 1);
     recordAnswer(m.task, false);
+    slipped = false;
     if (!missed.includes(m.task)) missed.push(m.task);
     combo = 0;
     lives--;

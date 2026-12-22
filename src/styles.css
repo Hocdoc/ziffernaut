@@ -355,9 +355,9 @@ main { flex: 1; width: 100%; display: flex; flex-direction: column; overflow-x: 
 .sub { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0.8rem 1rem 4rem; }
 .sub h1 { font-size: clamp(2.3rem, 1.4rem + 4vw, 3.4rem); margin-bottom: 0.4rem; }
 .sub h2 { font-size: 1.6rem; margin: 2rem 0 0.7rem; }
-.sub > p, .sub .plain { max-width: 40rem; }
+.sub > p, .sub section > p, .sub .plain { max-width: 40rem; }
 .sub .choice-grade { max-width: 24rem; }
-.sub .plain { margin-top: 0.6rem; }
+.sub .plain, .sub .aside { margin-top: 0.6rem; }
 .sub .trouble { margin-top: 0.7rem; }
 .sub > .btn { margin-top: 2rem; }
 .purse { display: flex; align-items: center; gap: 0.5rem; font: 800 1.7rem/1 var(--display); margin-top: 1rem; }
