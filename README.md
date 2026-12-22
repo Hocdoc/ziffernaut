@@ -46,7 +46,7 @@ Danach baut `.github/workflows/deploy.yml` die Seite bei jedem Push neu. Adresse
 
 - `src/math/` Rechnungen erzeugen, formatieren, Tipps (ohne Oberfläche, getestet)
 - `src/games/` die vier Spiele
-- `src/views/` Startseite, Hangar, Rekorde, Eltern, Ergebnis
+- `src/views/` Startseite, Hangar, Rekorde, Eltern, Ergebnis, Impressum (Name und Ort in `imprint.ts`)
 - `src/ui/` Zeichnungen (SVG), Tastenfeld, Rechenkästchen
 - `src/i18n.ts` alle Texte, `src/audio.ts` alle Klänge (im Browser erzeugt)
 

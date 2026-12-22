@@ -136,6 +136,19 @@ const de = {
   resetText: 'Sterne, Raketen, Freunde, Sticker und Rekorde sind dann weg. Das lässt sich nicht rückgängig machen.',
   cancel: 'Abbrechen',
   resetConfirm: 'Alles löschen',
+
+  imprint: 'Impressum und Datenschutz',
+  imprintHeading: 'Impressum',
+  imprintLaw: 'Offenlegung gemäß § 25 Mediengesetz',
+  imprintOwner: 'Medieninhaber:',
+  imprintCountry: 'Österreich',
+  imprintAbout: 'Ziffernaut ist ein privates, kostenloses Projekt zum Rechnenüben, ohne Werbung und ohne Einnahmen.',
+  privacy: 'Datenschutz',
+  privacyGame: 'Punkte, Sterne, Einstellungen und der Name für die Rekordliste werden nur im Browser auf diesem Gerät gespeichert und nicht übertragen. Löschen lässt sich der Spielstand auf der Seite „Für Eltern“.',
+  privacyHost: 'Die Website liegt bei GitHub Pages, einem Dienst von GitHub in den USA. Beim Aufruf speichert GitHub die IP-Adresse aus Sicherheitsgründen.',
+  privacyHostLink: 'Datenschutzerklärung von GitHub (Englisch)',
+  privacyNone: 'Es gibt keine Cookies, kein Tracking und keine Werbung. Auch die Schriften werden nicht von fremden Servern geladen.',
+  fontLicenses: 'Lizenzen der Schriften',
 };
 
 export type Key = keyof typeof de;
@@ -276,6 +289,19 @@ const en: Record<Key, string> = {
   resetText: 'Stars, rockets, friends, stickers and records will be gone. This cannot be undone.',
   cancel: 'Cancel',
   resetConfirm: 'Delete everything',
+
+  imprint: 'Legal notice and privacy',
+  imprintHeading: 'Legal notice',
+  imprintLaw: 'Disclosure under section 25 of the Austrian Media Act',
+  imprintOwner: 'Media owner:',
+  imprintCountry: 'Austria',
+  imprintAbout: 'Ziffernaut is a private, free project for practising maths, without advertising or income.',
+  privacy: 'Privacy',
+  privacyGame: 'Points, stars, settings and the name for the record list are stored only in the browser on this device and are not sent anywhere. You can delete them on the “For parents” page.',
+  privacyHost: 'The website is hosted on GitHub Pages, a service by GitHub in the USA. When you visit, GitHub stores the IP address for security purposes.',
+  privacyHostLink: 'GitHub privacy statement',
+  privacyNone: 'There are no cookies, no tracking and no advertising. The fonts are not loaded from third-party servers either.',
+  fontLicenses: 'Font licences',
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { de, en };

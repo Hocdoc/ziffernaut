@@ -81,6 +81,6 @@ export const homeView: View = (root) => {
             return true;
           })))))),
     h('section', { class: 'page page-right' }, h('h2', null, t('gamesHeading')), games),
-    h('footer', null, h('a', { href: '#/parents' }, t('parents')))));
+    h('footer', null, h('a', { href: '#/parents' }, t('parents')), h('a', { href: '#/imprint' }, t('imprint')))));
   refresh();
 };

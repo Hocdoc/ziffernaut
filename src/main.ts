@@ -14,11 +14,12 @@ import { svg } from './ui/dom';
 import { hangarView } from './views/hangar';
 import { drawHeader } from './views/header';
 import { homeView } from './views/home';
+import { imprintView } from './views/imprint';
 import { parentsView } from './views/parents';
 import { scoresView } from './views/scores';
 
 const games: Record<GameId, View> = { meteor: meteorGame, sprint: sprintGame, pairs: pairsGame, training: trainingGame };
-const pages: Record<string, View> = { hangar: hangarView, scores: scoresView, parents: parentsView };
+const pages: Record<string, View> = { hangar: hangarView, scores: scoresView, parents: parentsView, imprint: imprintView };
 
 const main = document.querySelector('main')!;
 let cleanup: (() => void) | void;
